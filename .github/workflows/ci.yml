@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Show commit
+        run: echo "Running CI for commit $GITHUB_SHA"
+
+      - name: Install dependencies
+        run: echo "Install dependencies here"
+
+      - name: Run tests
+        run: echo "Run tests here"
+
+      - name: Build application
+        run: echo "Build application here"
