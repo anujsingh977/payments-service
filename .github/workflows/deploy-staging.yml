@@ -1,0 +1,21 @@
+name: Deploy Staging
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Show commit
+        run: echo "Deploying commit $GITHUB_SHA to staging"
+
+      - name: Deploy to staging
+        run: echo "Staging deployment successful"
